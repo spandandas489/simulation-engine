@@ -1,3 +1,4 @@
+#include "Entities.hpp"
 template<typename T>
 int World::getComponentID(){
     static int id = nextComponentID++;
