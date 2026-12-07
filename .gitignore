@@ -1,6 +1,8 @@
 
 # CMake
 build/
+build-ninja/
+build-ninja-msvc/
 cmake-build-*/
 CMakeFiles/
 CMakeCache.txt

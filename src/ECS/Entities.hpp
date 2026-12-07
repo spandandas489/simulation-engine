@@ -1,9 +1,15 @@
+/* This API isn't the best, but its v0
+*  TODO: Change to using id instead of entity - Second Priority
+*        Account for entity destruction - Most Imp
+*       Maybe we can refactor the storages also
+*/
 #ifndef ENTITIES_HPP
 #define ENTITIES_HPP
 
 #include <bitset>
 #include <vector>
 #include <memory>
+#include <stdexcept>
 #include <cstddef>
 
 constexpr std::size_t MAX_COMPONENTS = 32;
@@ -38,7 +44,7 @@ struct ComponentStorage : IComponentStorage{
 
 class World{
 public:
-    World() : storage(MAX_COMPONENTS) {}
+    World() : storage() {}
 
     Entity createEntity();
     bool destroyEntity(Entity entity);
@@ -58,13 +64,15 @@ public:
     bool isAlive(Entity& entity);
 
     template<typename T>
-    T& getComponent(Entity& entity);
+    T* getComponent(Entity& entity);
 
     template<typename T>
-    ComponentStorage<T>* getComponentStorage(int id);
+    ComponentStorage<T>* getComponentStorage();
 
     template<typename T>
     int getComponentID();
+
+    Entity& getEntity(int id);
 
 private:
     int entityCounter = 0;
