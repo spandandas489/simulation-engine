@@ -16,6 +16,9 @@ public:
 
     template<typename T>
     const T& getComponent(Entity& entity) const;
+
+    template<typename T>
+    const ComponentStorage<T>* getComponentStorage() const;
 };
 
 #include "WorldView.tpp";

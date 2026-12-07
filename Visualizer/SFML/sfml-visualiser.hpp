@@ -3,10 +3,10 @@
 #include <SFML/Graphics.hpp>
 
 class Visualizer{
-public:
+private:
     sf::RenderWindow m_window;
 
-private:
+public:
     Visualizer();
 
     void renderComponents(const WorldView& world);

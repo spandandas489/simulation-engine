@@ -1,4 +1,3 @@
-#include "Entities.hpp"
 template<typename T>
 int World::getComponentID(){
     static int id = nextComponentID++;
@@ -6,7 +5,7 @@ int World::getComponentID(){
 }
 
 template<typename T>
-ComponentStorage<T>* getComponentStorage(){
+ComponentStorage<T>* World::getComponentStorage(){
     int id = getComponentID<T>();
     auto* baseStorage = storage[id].get();
     ComponentStorage<T>* typedStorage = static_cast<ComponentStorage<T>*>(baseStorage);
@@ -26,7 +25,7 @@ void World::addComponent(Entity& entity, const T& component){
 
     ComponentStorage<T>* typedStorage = static_cast<ComponentStorage<T>*>(baseStorage);
 
-    while(typedStorage.size() <= entity.id){
+    while(typedStorage -> data.size() <= entity.id){
         typedStorage -> data.emplace_back();
     }
 
@@ -58,21 +57,22 @@ template<typename T>
 void World::createComponentStorage(){
     int id = getComponentID<T>();
     if(!storageMask.test(id)){
-        storage.push_back(make_unique<ComponentStorage<T>>());
+        storage.push_back(std::make_unique<ComponentStorage<T>>());
         storageMask.set(id);
     }
 }
 
 template<typename T>
-T& World::getComponent(Entity& entity){
+T* World::getComponent(Entity& entity){
     int compID = getComponentID<T>();
-    
-    if(!hasComponent<T>){
-        return;
+
+    auto* baseStorage = storage[compID].get();
+
+    if(!hasComponent<T>(entity)){
+        return nullptr;
     }
 
-    auto* baseStorage = storage[compID];
-
     ComponentStorage<T>* typedStorage = static_cast<ComponentStorage<T>*>(baseStorage);
+
     return &(typedStorage -> data[entity.id]);
 }
